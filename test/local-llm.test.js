@@ -14,6 +14,11 @@ assert.strictEqual(e.ANTHROPIC_DEFAULT_OPUS_MODEL, L.DEFAULTS.opus);
 assert.strictEqual(e.ANTHROPIC_API_KEY, '');
 assert.strictEqual(e.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC, '1');
 
+assert.strictEqual(L.settings({ OLLAMA_HOST: 'http://127.0.0.1:11435' }).url, 'http://127.0.0.1:11435');
+assert.strictEqual(L.settings({ OLLAMA_HOST: '0.0.0.0:11435' }).url, 'http://127.0.0.1:11435');
+assert.strictEqual(L.settings({ OLLAMA_HOST: 'spark' }).url, 'http://spark:11434');
+assert.strictEqual(L.settings({ OLLAMA_URL: 'http://a:1', OLLAMA_HOST: 'b:2' }).url, 'http://a:1'); // OLLAMA_URL wins
+
 (async () => {
   const srv = http.createServer((req, res) => {
     res.setHeader('content-type', 'application/json');

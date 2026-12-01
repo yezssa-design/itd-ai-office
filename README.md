@@ -57,7 +57,7 @@ Settings (environment variables):
 | Variable | Default | Meaning |
 |---|---|---|
 | `AI_OFFICE_BACKEND` | `ollama` (set by the start script) | Turns on the local backend |
-| `OLLAMA_URL` | `http://localhost:11434` | Where Ollama runs |
+| `OLLAMA_URL` | your `OLLAMA_HOST`, else `http://localhost:11434` | Where Ollama runs |
 | `AI_OFFICE_MODEL_OPUS` | `gpt-oss:120b` | Manager model |
 | `AI_OFFICE_MODEL_SONNET` | `qwen3-coder:30b` | Staff model |
 | `AI_OFFICE_MODEL_HAIKU` | `gpt-oss:20b` | Light background work |
