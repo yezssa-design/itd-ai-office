@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export AI_OFFICE_BACKEND=ollama
-: "${OLLAMA_URL:=http://localhost:11434}"; export OLLAMA_URL
+# Ollama address: OLLAMA_URL, else your OLLAMA_HOST, else localhost:11434 (resolved in lib/local-llm.js)
 OFFICE="${OFFICE_DIR:-./it-office}"
 if [ -f "$OFFICE/office.json" ]; then
   exec node bin/ai-office.js --dir "$OFFICE"
