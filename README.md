@@ -50,7 +50,7 @@ OLLAMA_CONTEXT_LENGTH=65536
 ./start-it-office.sh
 ```
 
-The dashboard opens at http://localhost:4747. It listens on localhost only, so from your PC use `ssh -L 4747:localhost:4747 <spark>`.
+The dashboard opens at http://localhost:4747. It listens on localhost only by default: from your PC use `ssh -L 4747:localhost:4747 <spark>`, or turn on password-protected network access (`http://<spark-ip>:4747`) as described in [docs/network-access.md](docs/network-access.md).
 
 Settings (environment variables):
 
@@ -62,6 +62,7 @@ Settings (environment variables):
 | `AI_OFFICE_MODEL_SONNET` | `qwen3-coder:30b` | Staff model |
 | `AI_OFFICE_MODEL_HAIKU` | `gpt-oss:20b` | Light background work |
 | `OFFICE_DIR` | `./it-office` | Office folder |
+| `AI_OFFICE_HOST` / `AI_OFFICE_PASSWORD` | off | Open the dashboard to the network (needs the password) |
 
 Choose models that call tools reliably: staff read and write files through tool calls. The names above are defaults, not tested picks.
 
